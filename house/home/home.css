@@ -1,0 +1,79 @@
+body {
+    font-family: 'Tajawal', Arial, sans-serif;
+    background: linear-gradient(135deg, #f4e4bc 0%, #e6d5b8 100%);
+    margin: 0;
+    padding: 40px 20px;
+}
+
+h1 {
+    text-align: center;
+    margin: 20px 0;
+    color: #c8b5b5;
+}
+
+.gallery-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.image-text-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    background-color: #f4e4bc;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+}
+
+.image-container {
+    flex: 1;
+    text-align: center;
+}
+
+.image-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.text-container {
+    flex: 2;
+    padding: 0 20px;
+    text-align: right;
+}
+
+.text-container p {
+    margin: 0;
+    color: #555;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.text-container h3 {
+    margin: 0 0 10px;
+    color: #4a2c2a;
+}
+
+.dynamic-buildings {
+    max-width: 800px;
+    margin: 30px auto 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.dynamic-buildings h2 {
+    margin-top: 0;
+    color: #5c3c2c;
+}
+
+.dynamic-buildings p {
+    color: #6b4a3a;
+}
+
+.dynamic-row {
+    background-color: #fff3e0;
+}

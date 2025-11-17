@@ -1,0 +1,57 @@
+# حماية ملفات التكوين والمجلدات الحساسة
+<FilesMatch "\.(htaccess|htpasswd|ini|log|txt)$">
+    Require all denied
+</FilesMatch>
+
+# حماية مجلد config
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^config/ - [F,L]
+</IfModule>
+
+# منع عرض قوائم الدلائل
+Options -Indexes
+
+# حماية من XSS
+<IfModule mod_headers.c>
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# تعطيل عرض معلومات PHP
+<IfModule mod_php7.c>
+    php_flag display_errors Off
+    php_value error_reporting 0
+</IfModule>
+
+# حماية من SQL Injection باستخدام mod_security (إذا كان متاحاً)
+<IfModule mod_security.c>
+    SecFilterEngine On
+    SecFilterScanPOST On
+</IfModule>
+
+# ضغط الملفات لتحسين الأداء
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript
+</IfModule>
+
+# تفعيل التخزين المؤقت للمتصفح
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# الترميز الافتراضي UTF-8
+AddDefaultCharset UTF-8
+
+# صفحات الأخطاء المخصصة (اختياري)
+# ErrorDocument 404 /404.php
+# ErrorDocument 403 /403.php
+# ErrorDocument 500 /500.php

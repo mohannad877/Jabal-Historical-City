@@ -1,0 +1,171 @@
+body {
+  font-family: "Tajawal", Arial, sans-serif;
+  background: linear-gradient(135deg, #f4e4bc 0%, #e6d5b8 100%);
+  margin: 0;
+  padding: 40px 20px;
+  line-height: 1.6;
+}
+
+h1 {
+  text-align: center;
+  color: #5c4033;
+  margin-bottom: 40px;
+  font-size: 2.5em;
+  text-shadow: 2px 2px 4px rgba(92, 64, 51, 0.1);
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* توسيط العناصر بعد تقسيمها*/
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.image-container {
+  flex: 0 1 calc(50% - 30px);
+  max-width: 500px;
+  position: relative; /* لجعل النص مخفي خلف الصوره */
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 25px rgba(92, 64, 51, 0.2);
+  transition: all 0.4s ease;
+}
+
+.image-container:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 30px rgba(92, 64, 51, 0.3);
+}
+
+.image-container img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.image-overlay {
+  position: absolute;
+  bottom: 0; /*تهيئه العنصر و جعله بالاسفل  */
+  left: 0;
+  right: 0; /*جعله يمتد من اليسار إلى اليمين بحيث يملأ العرض الكامل للحاوية. */
+  background: linear-gradient(
+    to top,
+    rgba(92, 64, 51, 0.9),
+    transparent
+  ); /* عرض خلفيه تدرجيه اللون */
+  color: #f4e4bc;
+  padding: 30px 20px;
+  transform: translateY(100%);
+  transition: transform 0.4s ease; /* سلاسه الانتقال*/
+}
+
+.image-container:hover .image-overlay {
+  transform: translateY(0);
+}
+
+.content {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 40px;
+  background: #fff9eb;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(92, 64, 51, 0.1);
+}
+
+.content h2 {
+  color: #5c4033;
+  margin-bottom: 20px;
+  font-size: 1.8em;
+}
+
+.content p {
+  color: #6b4423;
+  line-height: 1.8;
+}
+
+.more-link {
+  display: block;
+  margin: 30px auto;
+  padding: 15px 30px;
+  background: linear-gradient(135deg, #8b4513 0%, #6b4423 100%);
+  color: #f4e4bc;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(92, 64, 51, 0.4);
+  width: fit-content; /* تحديد عرض العنصر بحيث يتناسب مع حجم محتواه فقط، بدلاً من التمدد لملء الحاوية بالكامل. */
+  text-align: center;
+}
+
+.more-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(92, 64, 51, 0.6);
+  background: linear-gradient(135deg, #6b4423 0%, #5c4033 100%);
+}
+@media (max-width: 768px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  h1 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+  }
+
+  .gallery {
+    gap: 20px;
+    padding: 10px;
+  }
+
+  .image-container {
+    flex: 0 1 100%;
+  }
+
+  .image-container img {
+    height: 250px;
+  }
+
+  .image-overlay {
+    padding: 20px 15px;
+  }
+
+  .content {
+    padding: 20px;
+    margin: 30px auto;
+  }
+
+  .content h2 {
+    font-size: 1.4em;
+  }
+
+  .more-link {
+    padding: 12px 25px;
+    font-size: 0.95em;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5em;
+  }
+
+  .image-container img {
+    height: 200px;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .content h2 {
+    font-size: 1.2em;
+  }
+
+  .content p {
+    font-size: 0.95em;
+  }
+}

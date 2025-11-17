@@ -1,0 +1,128 @@
+body {
+  font-family: "Tajawal", Arial, sans-serif;
+  background: linear-gradient(135deg, #f4e4bc 0%, #e6d5b8 100%);
+  margin: 0;
+  padding: 40px 20px;
+  line-height: 1.6;
+}
+
+.login-container {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 40px;
+  background: #fff9eb;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(92, 64, 51, 0.1);
+}
+
+h2 {
+  color: #5c4033;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2em;
+  text-shadow: 2px 2px 4px rgba(92, 64, 51, 0.1);
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  color: #6b4423;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e6d5b8;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #5c4033;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #8b4513;
+  box-shadow: 0 0 10px rgba(139, 69, 19, 0.1);
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #8b4513 0%, #6b4423 100%);
+  color: #f4e4bc;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(92, 64, 51, 0.4);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(92, 64, 51, 0.6);
+  background: linear-gradient(135deg, #6b4423 0%, #5c4033 100%);
+}
+
+.signup-link {
+  text-align: center;
+  margin-top: 20px;
+  color: #6b4423;
+}
+
+.signup-link a {
+  color: #8b4513;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.signup-link a:hover {
+  color: #5c4033;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .login-container {
+    margin: 20px auto;
+    padding: 30px 20px;
+  }
+
+  h2 {
+    font-size: 1.6em;
+  }
+
+  input,
+  button {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 25px 15px;
+  }
+
+  h2 {
+    font-size: 1.4em;
+  }
+
+  input {
+    padding: 10px;
+  }
+
+  button {
+    padding: 12px;
+  }
+}
